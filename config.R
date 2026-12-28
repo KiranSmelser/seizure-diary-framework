@@ -1,0 +1,42 @@
+# Full study settings. Demo changes only Monte Carlo sample sizes.
+STANDARD_MONTH_DAYS <- 28
+ALPHA <- 0.05
+HORIZON_WEEKS <- c(4L, 6L, 8L)
+ROLLING_STEP_DAYS <- 7L
+INNER_CV_MAX_FOLDS <- 5L
+RIDGE_ALPHA <- 0
+DIARY_SEED <- 20260609L
+CLINICAL_SEED <- 20260616L
+# NULL includes all numeric baseline columns in the combined model.
+COMBINED_COLUMNS <- NULL
+TYPE_SCOPES <- c("Focal", "Tonic-clonic") # only if present
+MIN_TOTAL_SEIZURES <- 1L
+MIN_SEGMENT_WEEKS <- 4L
+MIN_SEGMENT_OBSERVED_DAYS <- 28L
+MAX_CHANGEPOINTS <- 4L
+PENALTIES <- c(2, 1) # multiples of log(number of weeks), primary first
+FIXED_WINDOW_MONTHS <- 3L
+POISSON_LIMIT_THETA <- 1e6
+CHANGE_SEED <- 20260430L
+SIM_SEED <- 20260623L
+THRESHOLD_PROBABILITY <- 0.95
+TAU_DAYS <- 1:3
+PRIMARY_TAU_DAYS <- 1L
+MIN_LAG_DAYS <- 1L
+MAX_LAG_DAYS <- 90L
+CLUMP_SEED <- 20260708L
+RECURRENCE_SEED <- 20260507L
+ACF_SEED <- 20260521L
+BOOTSTRAP_REPLICATES <- 500L
+SIMULATION_REPLICATES <- 2000L
+CLUMP_REPS <- 10000L
+RECURRENCE_REPS <- ACF_REPS <- 1000L
+if (mode == "demo") {
+  BOOTSTRAP_REPLICATES <- CLUMP_REPS <- RECURRENCE_REPS <- ACF_REPS <- 19L
+  SIMULATION_REPLICATES <- 50L
+}
+POST_SEIZURE_WINDOWS <- tibble::tibble(
+  window = c("lag_1_day", "lag_2_3_days", "lag_4_7_days", "lag_8_14_days"),
+  lag_start_days = c(1L, 2L, 4L, 8L),
+  lag_end_days = c(1L, 3L, 7L, 14L)
+)

@@ -1,0 +1,14 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.DS_Store
+data/
+output/
+*.log
+*.Rcheck/
+renv/library/
+renv/staging/
+renv/cache/
+renv/sandbox/
